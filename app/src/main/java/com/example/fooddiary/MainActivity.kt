@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.fooddiary.ui.addmeal.AddMealScreen
 import com.example.fooddiary.ui.calendar.CalendarScreen
+import com.example.fooddiary.ui.daydetail.DayDetailScreen
 
 import com.example.fooddiary.ui.theme.FoodDiaryTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -30,6 +31,7 @@ class MainActivity : ComponentActivity() {
             FoodDiaryTheme {
                 val navController = rememberNavController()
 
+                // НАВИГАЦИЯ
                 NavHost(
                     navController = navController,
                     startDestination = "calendar"
@@ -40,18 +42,33 @@ class MainActivity : ComponentActivity() {
                                 navController.navigate("add_meal")
                             },
                             onDateClick = { date ->
-                                // Пока заглушка, позже сделаем экран деталей
+                                navController.navigate("day_detail/${date.toString()}")
                             }
                         )
                     }
 
-                    composable("add_meal") {
+                    composable("add_meal?date={date}") { backStackEntry ->
+                        val date = backStackEntry.arguments?.getString("date")
                         AddMealScreen(
                             onNavigateBack = {
                                 navController.popBackStack()
                             },
                             onSearchClick = {
                                 // Пока заглушка, позже сделаем поиск
+                            },
+                            initialDate = date
+                        )
+                    }
+
+                    composable("day_detail/{date}") { backStackEntry ->
+                        val date = backStackEntry.arguments?.getString("date") ?: ""
+                        DayDetailScreen(
+                            date = date,
+                            onAddMealClick = {
+                                navController.navigate("add_meal?date=$date")
+                            },
+                            onNavigateBack = {
+                                navController.popBackStack()
                             }
                         )
                     }

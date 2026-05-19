@@ -80,4 +80,7 @@ class AddMealViewModel @Inject constructor(
             _uiState.update { it.copy(isSaved = true) }
         }
     }
+    fun setDate(date: String) {
+        _uiState.update { it.copy(date = date) }
+    }
 }

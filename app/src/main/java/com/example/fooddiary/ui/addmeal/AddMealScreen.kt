@@ -15,9 +15,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 fun AddMealScreen(
     viewModel: AddMealViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit = {},
-    onSearchClick: () -> Unit = {}
+    onSearchClick: () -> Unit = {},
+    initialDate: String? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(initialDate) {
+        initialDate?.let { viewModel.setDate(it) }
+    }
 
     LaunchedEffect(uiState.isSaved) {
         if (uiState.isSaved) {
