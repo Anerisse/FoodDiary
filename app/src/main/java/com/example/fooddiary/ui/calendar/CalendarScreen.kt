@@ -19,7 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -28,6 +28,7 @@ import java.time.YearMonth
 @Composable
 fun CalendarScreen(
     viewModel: CalendarViewModel = hiltViewModel(),
+    onAddMealClick: () -> Unit = {},
     onDateClick: (LocalDate) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -42,8 +43,20 @@ fun CalendarScreen(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 22.sp
                 )},
-                    modifier = Modifier.statusBarsPadding()
+                modifier = Modifier.statusBarsPadding()
             )
+        } ,
+        // FAB добалвения блюда
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onAddMealClick
+            ) {
+                Text(
+                    text = "+",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.Normal
+                )
+            }
         }
     ) { padding ->
         Column(

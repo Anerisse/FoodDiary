@@ -1,6 +1,7 @@
 package com.example.fooddiary
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -23,7 +24,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FoodDiaryTheme {
-                CalendarScreen()
+                CalendarScreen(
+                    onAddMealClick = {
+                        Toast.makeText(this, "Добавить блюдо", Toast.LENGTH_SHORT).show()
+                    }
+                )
 
             }
         }
