@@ -12,6 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.fooddiary.ui.addmeal.AddMealScreen
 import com.example.fooddiary.ui.calendar.CalendarScreen
 
 import com.example.fooddiary.ui.theme.FoodDiaryTheme
@@ -24,12 +28,34 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FoodDiaryTheme {
-                CalendarScreen(
-                    onAddMealClick = {
-                        Toast.makeText(this, "Добавить блюдо", Toast.LENGTH_SHORT).show()
-                    }
-                )
+                val navController = rememberNavController()
 
+                NavHost(
+                    navController = navController,
+                    startDestination = "calendar"
+                ) {
+                    composable("calendar") {
+                        CalendarScreen(
+                            onAddMealClick = {
+                                navController.navigate("add_meal")
+                            },
+                            onDateClick = { date ->
+                                // Пока заглушка, позже сделаем экран деталей
+                            }
+                        )
+                    }
+
+                    composable("add_meal") {
+                        AddMealScreen(
+                            onNavigateBack = {
+                                navController.popBackStack()
+                            },
+                            onSearchClick = {
+                                // Пока заглушка, позже сделаем поиск
+                            }
+                        )
+                    }
+                }
             }
         }
     }
