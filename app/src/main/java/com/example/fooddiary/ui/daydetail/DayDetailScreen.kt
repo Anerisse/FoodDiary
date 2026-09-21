@@ -77,6 +77,7 @@ fun DayDetailScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(uiState.meals, key = { it.id }) { meal ->
+                    val isSelected = meal.id in uiState.selectedMealIds
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -89,15 +90,18 @@ fun DayDetailScreen(
                                 onLongClick = {
                                     viewModel.onMealLongPress(meal.id)
                                 }
-                            )
-                            .then(
-                                if (meal.id in uiState.selectedMealIds) {
-                                    Modifier.background(
-                                        MaterialTheme.colorScheme.primaryContainer,
-                                        shape = MaterialTheme.shapes.medium
-                                    )
-                                } else Modifier
-                            )
+                            ),
+
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (isSelected) {
+                                MaterialTheme.colorScheme.secondary
+                            } else {
+                                MaterialTheme.colorScheme.secondaryContainer
+                            }
+                        ),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = 2.dp  // лёгкая тень
+                        )
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(

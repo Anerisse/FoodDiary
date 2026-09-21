@@ -18,4 +18,7 @@ interface MealDao {
 
     @Query("SELECT DISTINCT date FROM meals ORDER BY date DESC")
     fun getAllDatesWithMeals(): Flow<List<String>>
+
+    @Query("SELECT * FROM meals ORDER BY date ASC, time ASC")
+    fun getAllMeals(): Flow<List<MealEntity>>
 }

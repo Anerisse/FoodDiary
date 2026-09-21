@@ -15,18 +15,36 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 fun AddMealScreen(
     viewModel: AddMealViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit = {},
-    onSearchClick: () -> Unit = {},
-    initialDate: String? = null
+    onSearchClick: (String) -> Unit = {},
+    initialDate: String? = null,
+    selectedProductName: String? = null,
+    selectedProductBrand: String? = null,
+    selectedProductCalories: String? = null,
+    selectedProductImage: String? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
 
     LaunchedEffect(initialDate) {
         initialDate?.let { viewModel.setDate(it) }
     }
 
+
     LaunchedEffect(uiState.isSaved) {
         if (uiState.isSaved) {
             onNavigateBack()
+        }
+    }
+
+    LaunchedEffect(selectedProductName) {
+        if (selectedProductName != null) {
+            viewModel.onProductSelected(
+                name = selectedProductName,
+                brand = selectedProductBrand,
+                calories = selectedProductCalories,
+                imageUrl = selectedProductImage,
+                barcode = null
+            )
         }
     }
 
@@ -69,7 +87,7 @@ fun AddMealScreen(
                 label = { Text("Название блюда") },
                 modifier = Modifier.fillMaxWidth(),
                 trailingIcon = {
-                    IconButton(onClick = onSearchClick) {
+                    IconButton(onClick = { onSearchClick(uiState.mealName) }) {
                         Text("🔍", fontSize = 20.sp)
                     }
                 }
